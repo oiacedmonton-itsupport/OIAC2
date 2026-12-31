@@ -2,14 +2,14 @@
   "month": 2,
   "day": 12,
   "fajrBegins": "07:01 AM",
-  "fajrJamah": "07:30 AM",
+  "fajrJamah": "07:16 AM",
   "sunrise": "08:59 AM",
   "zuhrBegins": "01:50 PM",
   "zuhrJamah": "02:00 PM",
   "asrBegins": "04:09 PM",
   "asrJamah": "05:00 PM",
-  "maghribBegins": "06:40 PM",
-  "maghribJamah": "06:45 PM",
-  "ishaBegins": "08:30 PM",
-  "ishaJamah": "08:45 PM"
+  "maghribBegins": "06:41 PM",
+  "maghribJamah": "06:46 PM",
+  "ishaBegins": "08:31 PM",
+  "ishaJamah": "08:36 PM"
 }

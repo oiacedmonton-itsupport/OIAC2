@@ -1,15 +1,15 @@
 {
   "month": 8,
   "day": 18,
-  "fajrBegins": "03:55 AM",
-  "fajrJamah": "05:45 AM",
+  "fajrBegins": "03:58 AM",
+  "fajrJamah": "05:05 AM",
   "sunrise": "06:17 AM",
   "zuhrBegins": "01:39 PM",
   "zuhrJamah": "02:00 PM",
-  "asrBegins": "05:37 PM",
+  "asrBegins": "05:38 PM",
   "asrJamah": "06:15 PM",
-  "maghribBegins": "09:00 PM",
-  "maghribJamah": "09:05 PM",
-  "ishaBegins": "10:14 PM",
-  "ishaJamah": "10:19 PM"
+  "maghribBegins": "09:01 PM",
+  "maghribJamah": "09:06 PM",
+  "ishaBegins": "10:16 PM",
+  "ishaJamah": "10:21 PM"
 }
