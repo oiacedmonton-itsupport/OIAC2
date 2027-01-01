@@ -1,7 +1,7 @@
 import type { AnnouncementInput } from '../db';
 
-// Shipped with the site so it shows even when Supabase is unavailable. An active
-// announcement set in the admin replaces it; otherwise it hides itself at `until`.
+// Shipped with the site so it shows even when Supabase is unavailable. It appears
+// above the active admin announcement and hides itself at `until`.
 const bundled: { until: string; announcement: AnnouncementInput } = {
   until: '2027-01-23T21:00:00-06:00',
   announcement: {

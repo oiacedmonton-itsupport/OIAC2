@@ -3,22 +3,29 @@ import { mediaUrl } from "../lib/media-url";
 import { getActiveAnnouncement, type AnnouncementInput } from '../lib/db';
 import { getBundledAnnouncement } from '../lib/content/bundled-announcement';
 
-let event: AnnouncementInput | null = null;
+let active: AnnouncementInput | null = null;
 try {
-  event = await getActiveAnnouncement();
+  active = await getActiveAnnouncement();
 } catch (error) {
   console.error('Failed to load announcement:', error);
 }
-event ??= getBundledAnnouncement();
 
-let formattedDate = '';
-if (event?.eventDate) {
-  const d = new Date(event.eventDate + 'T00:00:00');
-  formattedDate = d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-}
+// Show the bundled event above the admin announcement, unless the admin one
+// is for the same date (the same event entered in the admin).
+const bundled = getBundledAnnouncement();
+const showBundled = bundled && bundled.eventDate !== active?.eventDate;
+
+const banners = [showBundled ? bundled : null, active]
+  .filter((event) => event !== null)
+  .map((event) => ({
+    event,
+    formattedDate: event.eventDate
+      ? new Date(event.eventDate + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })
+      : '',
+  }));
 ---
 
-{event && (
+{banners.map(({ event, formattedDate }) => (
 <div class="px-4 py-3 md:px-8 mx-auto mt-2">
   <div class="container mt-2">
     <div class="relative w-full bg-deepTeal text-white rounded-2xl shadow-xl overflow-hidden">
@@ -129,4 +136,4 @@ if (event?.eventDate) {
     </div>
   </div>
 </div>
-)}
+))}
