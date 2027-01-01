@@ -2,10 +2,14 @@ import type { AnnouncementInput } from '../db';
 
 // Shipped with the site so it shows even when Supabase is unavailable. It appears
 // above the active admin announcement and hides itself at `until`.
-const bundled: { until: string; announcement: AnnouncementInput } = {
+// `badge` is the event type, shown as a pill under the title.
+export type BannerAnnouncement = AnnouncementInput & { badge?: string };
+
+const bundled: { until: string; announcement: BannerAnnouncement } = {
   until: '2027-01-23T21:00:00-06:00',
   announcement: {
-    title: 'Mosque Open House: Is the Human Soul Obsolete?',
+    title: 'Is the Human Soul Obsolete?',
+    badge: 'Mosque Open House',
     description:
       'A fascinating conversation about Islam, AI, and the future of the human soul. Part of the 15th Annual United Islam Awareness Week. Everyone is welcome, so bring your non-Muslim friends, colleagues and neighbours.',
     eventDate: '2027-01-23',
@@ -21,6 +25,6 @@ const bundled: { until: string; announcement: AnnouncementInput } = {
   },
 };
 
-export function getBundledAnnouncement(now = new Date()): AnnouncementInput | null {
+export function getBundledAnnouncement(now = new Date()): BannerAnnouncement | null {
   return now < new Date(bundled.until) ? bundled.announcement : null;
 }
